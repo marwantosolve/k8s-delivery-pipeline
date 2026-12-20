@@ -1,0 +1,18 @@
+# Tells the Prometheus Operator to scrape the app's /metrics endpoint every 15s.
+# Apply this only after kube-prometheus-stack is installed (it provides the CRD):
+#   kubectl apply -f monitoring/servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: k8s-delivery-pipeline
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: k8s-delivery-pipeline
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s

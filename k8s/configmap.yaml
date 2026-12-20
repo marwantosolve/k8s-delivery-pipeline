@@ -1,0 +1,12 @@
+# Plain, non-secret settings. Mounted into the container as environment variables.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  labels:
+    app: k8s-delivery-pipeline
+data:
+  APP_ENV: "minikube"
+  APP_VERSION: "1.0.0"
+  LOG_LEVEL: "INFO"
+  MAX_TASKS: "100"

@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars and edit if you need different values.
+project_name = "k8s-delivery-pipeline"
+aws_region   = "me-south-1"
+vpc_cidr     = "10.20.0.0/16"
+app_port     = 8000
